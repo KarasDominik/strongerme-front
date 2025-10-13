@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
 import { User, Lock, Dumbbell } from 'lucide-react';
 import './LoginPage.css';
+import {useNavigate} from "react-router-dom";
 
 export default function LoginPage() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [rememberMe, setRememberMe] = useState(false);
+
+    const navigate = useNavigate();
 
     const handleLogin = (e) => {
         e.preventDefault();
@@ -99,8 +102,7 @@ export default function LoginPage() {
                         <div className="register-section">
                             <p className="register-text">Nie masz jeszcze konta?</p>
                             <button
-                                    type="button"
-                                    onClick={() => console.log('Przejście do rejestracji')}
+                                    onClick={() => navigate('/register')}
                                     className="btn btn-secondary"
                             >
                                 Załóż konto
