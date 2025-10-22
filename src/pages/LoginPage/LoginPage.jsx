@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { User, Lock, Dumbbell } from 'lucide-react';
 import './LoginPage.css';
 import {useNavigate} from "react-router-dom";
+import {useToast} from "../../components/Toast.jsx";
 
 export default function LoginPage() {
     const [email, setEmail] = useState('');
@@ -9,11 +10,27 @@ export default function LoginPage() {
     const [rememberMe, setRememberMe] = useState(false);
 
     const navigate = useNavigate();
+    const toast = useToast();
 
-    const handleLogin = (e) => {
+    async function handleLogin(e) {
         e.preventDefault();
-        console.log('Logowanie:', { email, password, rememberMe });
-    };
+        console.log(e)
+        const response = await fetch("/api/v1/users/login", {
+            method: 'POST',
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: email,
+                password: password,
+                rememberMe: rememberMe
+            })
+        })
+
+        if (!response.ok) {
+            toast.error('Logowanie nie powiodło się');
+        }
+    }
 
     return (
             <div className="login-container">

@@ -1,17 +1,21 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
-import LoginPage from './pages/LoginPage/LoginPage'
-import RegistrationPage from './pages/RegistrationPage/RegistrationPage'
+import React from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { ToastProvider } from './components/Toast';
+import RegistrationPage from './pages/RegistrationPage/RegistrationPage.jsx';
+import LoginPage from './pages/LoginPage/LoginPage.jsx';
 
 function App() {
     return (
-            <BrowserRouter>
-                <Routes>
-                    <Route path="/" element={<Navigate to="/login" replace />} />
-                    <Route path="/login" element={<LoginPage />} />
-                    <Route path="/register" element={<RegistrationPage />} />
-                </Routes>
-            </BrowserRouter>
-    )
+            <ToastProvider>
+                <BrowserRouter>
+                    <Routes>
+                        <Route path="/" element={<RegistrationPage />} />
+                        <Route path="/register" element={<RegistrationPage />} />
+                        <Route path="/login" element={<LoginPage />} />
+                    </Routes>
+                </BrowserRouter>
+            </ToastProvider>
+    );
 }
 
-export default App
+export default App;
