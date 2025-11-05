@@ -15,7 +15,7 @@ export function ToastProvider({ children }) {
     const [toasts, setToasts] = useState([]);
 
     const addToast = useCallback((message, type = 'info', duration = 4000) => {
-        const id = Date.now();
+        const id = self.crypto.randomUUID();
         setToasts(prev => [...prev, { id, message, type, duration }]);
 
         setTimeout(() => {
