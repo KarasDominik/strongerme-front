@@ -12,7 +12,7 @@ export default function LoginPage() {
 
     const navigate = useNavigate();
     const toast = useToast();
-    const { login}  = useAuth();
+    const { login }  = useAuth();
 
     async function handleLogin(e) {
         e.preventDefault();
@@ -33,11 +33,38 @@ export default function LoginPage() {
         } else {
             const result = await response.json();
             const token = result.token;
+            console.log(token);
             login(token);
-            navigate("/dashboard");
+
+            await handleLoginSuccess(token);
+        }
+    }
+
+    async function handleLoginSuccess(token) {
+
+        const response = await fetch("/api/v1/users/me", {
+            method: 'GET',
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            }
+        });
+
+        if (!response.ok) {
+            toast.error("Nie udało się pobrać danych użytkownika");
+            return;
         }
 
+        const data = await response.json();
+
+        if (data.hasProfile) {
+            navigate("/dashboard");
+        } else {
+            console.log("Works!")
+            navigate("/create-profile");
+        }
     }
+
 
     return (
             <div className="login-container">
@@ -107,7 +134,11 @@ export default function LoginPage() {
                                         Zapamiętaj mnie
                                     </label>
                                 </div>
-                                <a href="#" className="forgot-password">
+                                <a
+                                        className="forgot-password"
+                                        onClick={() => {navigate("/reset-password");}}
+                                        href="#"
+                                >
                                     Zapomniałeś hasła?
                                 </a>
                             </div>

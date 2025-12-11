@@ -1,0 +1,320 @@
+.trainer-main {
+    flex: 1;
+    margin-left: 240px;
+    padding: 2rem;
+    background: #f9fafb;
+}
+
+.trainer-header {
+    margin-bottom: 2rem;
+}
+
+.trainer-header h1 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0 0 0.25rem 0;
+}
+
+.trainer-header p {
+    color: #6b7280;
+    font-size: 0.875rem;
+    margin: 0;
+}
+
+.trainer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.trainer-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.trainer-stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    display: flex;
+    gap: 1rem;
+}
+
+.trainer-stat-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.trainer-stat-icon.purple {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+.trainer-stat-icon.green {
+    background: #d1fae5;
+    color: #059669;
+}
+
+.trainer-stat-icon.blue {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.trainer-stat-icon.orange {
+    background: #fed7aa;
+    color: #ea580c;
+}
+
+.trainer-stat-content {
+    flex: 1;
+}
+
+.trainer-stat-label {
+    font-size: 0.8125rem;
+    color: #6b7280;
+    margin: 0 0 0.5rem 0;
+}
+
+.trainer-stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0 0 0.25rem 0;
+}
+
+.trainer-stat-change {
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.trainer-stat-change.positive {
+    color: #10b981;
+}
+
+.trainer-stat-change.neutral {
+    color: #6b7280;
+}
+
+.trainer-sessions-section {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.trainer-sessions-section h2 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0 0 1rem 0;
+}
+
+.trainer-sessions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.trainer-session-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.trainer-session-info h4 {
+    margin: 0 0 0.25rem 0;
+    color: #1a1a1a;
+    font-size: 0.9375rem;
+}
+
+.trainer-session-info p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 0.8125rem;
+}
+
+.trainer-session-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.trainer-link {
+    color: #6366f1;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.trainer-link:hover {
+    text-decoration: underline;
+}
+
+.trainer-badge {
+    background: #6366f1;
+    color: white;
+    padding: 0.375rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.trainer-alerts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.trainer-alert-section {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.trainer-alert-section.red {
+    border-top: 3px solid #ef4444;
+}
+
+.trainer-alert-section.yellow {
+    border-top: 3px solid #f59e0b;
+}
+
+.trainer-alert-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.trainer-alert-header h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0;
+}
+
+.trainer-alert-icon {
+    font-size: 1.25rem;
+}
+
+.trainer-alert-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.trainer-alert-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: #f9fafb;
+    border-radius: 8px;
+}
+
+.trainer-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 0.875rem;
+    flex-shrink: 0;
+}
+
+.trainer-alert-info h4 {
+    margin: 0 0 0.125rem 0;
+    color: #1a1a1a;
+    font-size: 0.875rem;
+}
+
+.trainer-alert-info p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 0.75rem;
+}
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+    background: #f9fafb;
+}
+
+.sidebar {
+    width: 240px;
+    background: white;
+    border-right: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100vh;
+    left: 0;
+    top: 0;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.5rem 1rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.logo svg {
+    display: block;
+}
+
+.app-title {
+    font-weight: 700;
+    font-size: 1.125rem;
+    color: #1a1a1a;
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: 1rem 0;
+    overflow-y: auto;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    color: #6b7280;
+    text-decoration: none;
+    transition: all 0.2s;
+    position: relative;
+    font-size: 0.875rem;
+}
+
+.nav-item:hover {
+    background: #f3f4f6;
+    color: #1a1a1a;
+}
+
+.nav-item.active {
+    background: #ede9fe;
+    color: #6366f1;
+}
+
+.sidebar-footer {
+    padding: 1rem 0;
+    border-top: 1px solid #e5e7eb;
+}
